@@ -83,3 +83,15 @@ Il primo articolo, Germania Est 1987/88, è stato preparato e verificato sulle c
 `vercel.json` programma esclusivamente una lettura giornaliera alle 07:17 UTC (`/api/editorial-cron`). Configurare `CRON_SECRET` come Secret di produzione, senza prefisso VITE_. Il controllo usa il solo accesso pubblico in lettura, non pubblica contenuti e non usa AI. L'attività giornaliera aiuta contro l'inattività Supabase Free ma non garantisce che il progetto non venga sospeso. Vercel Hobby può eseguire il controllo nell'ora pianificata anziché al minuto esatto.
 
 Verifiche: `npm test`, `npm run build`, `node --env-file=.env.database.local scripts/verify-editorial.js`. Quest'ultimo verifica la pubblicazione con rollback, la disabilitazione della generazione e i permessi anonimi. Per ricreare il primo articolo usare `scripts/seed-history.js` solo in un ambiente iniziale. Le migrazioni 20261120000100–00300 sono state applicate al database del club.
+
+## Campionato 2027: calendari e risultati
+
+Le pagine `/serie-a` e `/serie-b` mostrano rose, classifiche e 10 giornate da lunedì 11 gennaio a lunedì 15 marzo 2027. Ogni serie ha 6 squadre e 30 partite: una gara in casa e una in trasferta per ogni coppia. La migrazione 20261124000100 crea una fotografia delle iscrizioni confermate in `league_entries` e il calendario in `league_matches`; le successive modifiche alle iscrizioni non spostano gli abbinamenti già fissati.
+
+Punteggi: vittoria 3, pareggio 1, sconfitta 0. Squadra in evidenza, giocatore in piccolo. Ordine provvisorio di classifica per punti, differenza reti e gol fatti; parità completa a pari merito. I criteri definitivi di parità non sono stati ancora concordati.
+
+Come le conferme e gli articoli, i risultati sono gestibili senza login da chi ha l'indirizzo. La funzione `save_match_result` valida entrambi i punteggi (interi 0–99), permette correzione e cancellazione e verifica la versione per impedire sovrascritture concorrenti. Registra gli aggiornamenti in `match_result_events`, tabella non leggibile dal pubblico. Le scritture dirette su rose e partite sono negate. Le classifiche sono ricalcolate dai risultati salvati, evitando accumuli dopo una correzione.
+
+`league_matches` è incluso in `supabase_realtime`. Il client attende la conferma della sottoscrizione Postgres prima di indicare lo stato «In diretta» e rilegge i risultati a ogni evento; mantiene anche un controllo ogni 15 secondi e al ritorno sulla scheda. Nessun risultato incompleto conta come 0–0.
+
+Verifiche: `node --env-file=.env.database.local scripts/verify-league.js` usa una transazione annullata. `node --env-file=.env.local --env-file=.env.database.local scripts/verify-league-realtime.js` prova vittoria, pareggio e cancellazione fra client indipendenti su una stagione temporanea separata e rimuove i soli dati di prova. Nessun risultato del campionato 2027 viene modificato dai test.

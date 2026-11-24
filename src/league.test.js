@@ -1,6 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fixtures, standings, validScore, demoData } from './league.js';
+import {tablePositions,scored} from './league-page.js';
+test('Parità completa resta pari merito e un risultato incompleto non conta',()=>{
+ const rows=tablePositions([{points:3,gd:2,gf:2},{points:3,gd:2,gf:2},{points:3,gd:2,gf:2},{points:1,gd:0,gf:0}]);assert.deepEqual(rows.map(r=>r.position),[1,1,1,4]);
+ assert.equal(scored({home_score:0,away_score:0}),true);assert.equal(scored({home_score:null,away_score:0}),false);
+});
 for (const n of [5, 6]) test(`Calendario di ${n} giocatori: coppie, giornate e riposi`, () => {
   const ids = Array.from({ length: n }, (_, i) => String(i + 1)), ms = fixtures(ids, 'A');
   assert.equal(ms.length, n * (n - 1));

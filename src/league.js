@@ -23,7 +23,7 @@ export function standings(players, matches) {
     if (m.home_score === m.away_score) { h.drawn++; a.drawn++; h.points++; a.points++; }
     else { const w = m.home_score > m.away_score ? h : a, l = w === h ? a : h; w.won++; w.points += 3; l.lost++; }
   }
-  return [...rows.values()].map(r => ({ ...r, gd: r.gf - r.ga })).sort((a, b) => b.points - a.points || b.gd - a.gd || b.gf - a.gf || a.name.localeCompare(b.name, 'it'));
+  return [...rows.values()].map(r => ({ ...r, gd: r.gf - r.ga })).sort((a, b) => b.points - a.points || b.gd - a.gd || b.gf - a.gf || (a.team||a.name).localeCompare(b.team||b.name, 'it'));
 }
 export function demoData() {
   const players = Array.from({ length: 11 }, (_, i) => ({ id: `p${i + 1}`, name: `Giocatore ${i + 1}`, division: i < 5 ? 'A' : 'B', season_id: 'season-1' }));
