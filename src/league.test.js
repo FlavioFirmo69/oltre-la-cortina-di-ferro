@@ -6,12 +6,12 @@ test('Parità completa resta pari merito e un risultato incompleto non conta',()
  const rows=tablePositions([{points:3,gd:2,gf:2},{points:3,gd:2,gf:2},{points:3,gd:2,gf:2},{points:1,gd:0,gf:0}]);assert.deepEqual(rows.map(r=>r.position),[1,1,1,4]);
  assert.equal(scored({home_score:0,away_score:0}),true);assert.equal(scored({home_score:null,away_score:0}),false);
 });
-for (const n of [5, 6]) test(`Calendario di ${n} giocatori: coppie, giornate e riposi`, () => {
+for (const n of [5, 6, 7]) test(`Calendario di ${n} giocatori: coppie, giornate e riposi`, () => {
   const ids = Array.from({ length: n }, (_, i) => String(i + 1)), ms = fixtures(ids, 'A');
   assert.equal(ms.length, n * (n - 1));
   assert.equal(new Set(ms.map(m => m.id)).size, ms.length);
   for (const a of ids) for (const b of ids.filter(x => x !== a)) assert.equal(ms.filter(m => m.home_id === a && m.away_id === b).length, 1);
-  for (let round = 1; round <= 10; round++) {
+  for (let round = 1; round <= (n===7?14:10); round++) {
     const active = ms.filter(m => m.round === round).flatMap(m => [m.home_id, m.away_id]);
     assert.equal(new Set(active).size, active.length); assert.equal(active.length, n === 5 ? 4 : 6);
   }
