@@ -12,6 +12,9 @@
     }
   },
   "rewrites": [
+    { "source": "/fa-cup-1982", "destination": "/index.html" },
+    { "source": "/coppa-italia-1982", "destination": "/index.html" },
+    { "source": "/oltre-la-cortina-di-ferro", "destination": "/index.html" },
     {
       "source": "/storia-dei-campionati",
       "destination": "/index.html"

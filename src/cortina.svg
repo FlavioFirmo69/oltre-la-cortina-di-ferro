@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 418">
+<title>Oltre la cortina di ferro · ANNI 80</title>
+<defs>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#382413" opacity=".21"/></pattern>
+ <g id="lamp" fill="#153d35"><path d="M-4 0h8l6 205h-20z"/><rect x="-47" y="-25" width="94" height="50"/><path stroke="#f8eaca" stroke-width="11" stroke-dasharray="11 6" d="M-39-10h80M-39 9h80"/></g>
+</defs>
+<path fill="#f7e8c5" d="M0 0h720v418H0z"/>
+<path fill="#b63629" d="M12 12h696v394H12z"/>
+<path fill="#f7e8c5" d="M231 406L593 12h30L272 406M320 406L708 36v77L373 406M397 406L708 163v54L474 406M498 406L708 272v39L550 406"/>
+<g fill="#153d35">
+ <use href="#lamp" transform="translate(644 123) rotate(12)"/>
+ <use href="#lamp" transform="translate(396 236) scale(.5) rotate(-12)"/>
+ <path d="M12 364L708 288v118H12zM348 340v-48h56v-18h37v25h26v-68h28v69h40v-39h32v66z"/>
+ <path d="M522 326l11-240 2-59 3 59 11 240z"/><circle cx="535" cy="124" r="26"/>
+</g>
+<path fill="#f7e8c5" d="M510 120h50v6h-50z"/>
+<g font-family="Impact,Arial Narrow,sans-serif" font-weight="900" fill="#f7e8c5" transform="translate(36 0) skewY(-6)">
+ <text y="120" font-size="99" textLength="370" lengthAdjust="spacingAndGlyphs">OLTRE LA</text>
+ <text y="217" font-size="111" textLength="365" lengthAdjust="spacingAndGlyphs">CORTINA</text>
+ <text y="309" font-size="102" textLength="270" lengthAdjust="spacingAndGlyphs">DI FERRO</text>
+</g>
+<g transform="translate(600 323) rotate(-14)" stroke="#153d35" stroke-width="6">
+ <circle r="65" fill="#f7e8c5"/><path fill="#153d35" d="M0-24l24 17-9 28h-30l-9-28zM-22-60l22 10 22-10M57-32l-10 27 16 15M51 40l-27 1-3 20M-21 61l-3-20-27-1M-63 10l16-15-10-27"/><path d="M0-24v-26M24-7l23 2M15 21l9 20M-15 21l-9 20M-24-7l-23 2"/>
+</g>
+<text x="38" y="392" font-family="Arial,sans-serif" font-weight="900" font-size="41" letter-spacing="8" fill="#f7e8c5">ANNI 80</text>
+<path fill="url(#dots)" d="M0 0h720v418H0z"/>
+</svg>

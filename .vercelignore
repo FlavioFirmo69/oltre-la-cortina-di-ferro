@@ -1,0 +1,10 @@
+.env*
+.git
+node_modules
+dist
+supabase
+README.md
+scripts/*
+!scripts/club-api.js
+!scripts/club-pg.js
+src/*.test.js

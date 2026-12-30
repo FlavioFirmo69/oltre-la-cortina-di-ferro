@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 418">
+<title>Coppa Italia 1982</title>
+<defs><pattern id="dot" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#183652" opacity=".14"/></pattern></defs>
+<path fill="#f7edd2" d="M0 0h720v418H0z"/>
+<path fill="#153455" d="M12 12h696v394H12z"/>
+<path fill="#00835f" d="M230 406L488 12h96L326 406z"/>
+<path fill="#fff3d4" d="M326 406L584 12h64L390 406z"/>
+<path fill="#c9342e" d="M390 406L648 12h60v60L492 406z"/>
+<g fill="#fff3d4" font-family="Impact,Arial Narrow,sans-serif" font-weight="900" transform="translate(40 0) skewY(-6)">
+<text y="161" font-size="140" textLength="340" lengthAdjust="spacingAndGlyphs">COPPA</text>
+<text y="290" font-size="140" textLength="294" lengthAdjust="spacingAndGlyphs">ITALIA</text>
+<text y="378" font-size="82" textLength="174" lengthAdjust="spacingAndGlyphs" fill="#edb851">1982</text></g>
+<g stroke="#142d47" stroke-width="8" fill="#dfa340">
+<path d="M438 102h-39q0 110 93 118m130-118h39q0 110-93 118" fill="none" stroke-width="25"/>
+<path d="M438 102h-39q0 110 93 118m130-118h39q0 110-93 118" fill="none" stroke="#f4c769" stroke-width="12"/>
+<path d="M428 76h204q-8 131-79 161-19 53 35 71H472q54-18 35-71-71-30-79-161Z"/>
+<path fill="#fff1bc" stroke="none" d="M449 86h46q1 108 25 139-57-25-71-139"/>
+<path d="M421 62h218v22H421zM466 308h128l14 42H452z" fill="#f6cc73"/>
+<path d="M487 324h86" stroke-width="5"/></g>
+<path fill="url(#dot)" d="M0 0h720v418H0z"/></svg>

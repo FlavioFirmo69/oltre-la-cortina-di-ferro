@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 418">
+<title>The FA Cup 1981–82</title>
+<rect width="720" height="418" fill="#f8efd5"/>
+<rect x="14" y="14" width="692" height="390" fill="#153e31" stroke="#153e31" stroke-width="5"/>
+<path fill="#f8efd5" d="M413 17H704V401H360Z"/>
+<path fill="#ad242d" d="M535 17h42v384h-42zM390 176h314v41H390z"/>
+<g fill="#f8efd5" font-family="Impact,Arial Narrow,sans-serif">
+<text x="44" y="80" font-size="31" textLength="317" lengthAdjust="spacingAndGlyphs">THIRD ROUND PROPER</text>
+<text x="40" y="231" font-size="164" textLength="315" lengthAdjust="spacingAndGlyphs">FA CUP</text>
+<path stroke="#f8efd5" stroke-width="3" d="M44 260H350"/>
+<text x="40" y="356" font-size="92" textLength="299" lengthAdjust="spacingAndGlyphs">1981–82</text></g>
+<g stroke="#153e31" stroke-width="6" fill="#f9f4e4">
+<path d="M493 138C403 63 422 221 515 230M619 138C709 63 690 221 597 230" fill="none" stroke-width="15"/>
+<path d="M493 138C403 63 422 221 515 230M619 138C709 63 690 221 597 230" fill="none" stroke="#efe6cd" stroke-width="5"/>
+<path d="M487 121Q495 88 549 83L545 64Q556 40 567 64L563 83Q617 88 625 121ZM490 121Q510 142 491 181Q475 221 538 252Q546 278 510 293H602Q566 278 574 252Q637 221 621 181Q602 142 622 121Z"/>
+<path d="M555 126H610Q594 141 609 184Q622 213 557 247" fill="#b5bfaf" stroke="none"/>
+<path d="M503 293H609L622 341H490Z" fill="#153e31"/>
+<path d="M522 306H590V324H522Z" fill="#d2af62"/></g></svg>

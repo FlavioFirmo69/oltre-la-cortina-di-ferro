@@ -1,0 +1,10 @@
+[
+  [["Torino","Juventus",4,0],["Perugia","Rimini",1,0],["Cavese","Torino",2,3],["Juventus","Perugia",0,1],["Rimini","Juventus",1,1],["Perugia","Cavese",0,1],["Torino","Perugia",1,0],["Cavese","Rimini",1,0],["Juventus","Cavese",0,3],["Rimini","Torino",0,3]],
+  [["Catanzaro","Palermo",0,2],["Pistoiese","Cesena",0,1],["Palermo","Pistoiese",2,2],["Catania","Catanzaro",3,0],["Cesena","Catania",4,0],["Catanzaro","Pistoiese",0,2],["Palermo","Cesena",0,2],["Catania","Pistoiese",0,1],["Cesena","Catanzaro",4,1],["Palermo","Catania",3,1]],
+  [["Inter","Verona",1,1],["Milan","SPAL",0,0],["Verona","Milan",1,4],["Pescara","Inter",1,0],["SPAL","Pescara",1,0],["Inter","Milan",0,0],["Verona","SPAL",0,3],["Pescara","Milan",2,0],["SPAL","Inter",0,2],["Verona","Pescara",0,4]],
+  [["Sampdoria","Como",1,0],["Sambenedettese","Brescia",1,0],["Como","Sambenedettese",0,0],["Avellino","Sampdoria",0,5],["Brescia","Avellino",2,0],["Sampdoria","Sambenedettese",1,0],["Como","Brescia",0,0],["Avellino","Sambenedettese",0,3],["Brescia","Sampdoria",1,0],["Como","Avellino",1,0]],
+  [["Bari","Napoli",0,5],["Bologna","Lazio",0,3],["Napoli","Bologna",0,1],["Reggiana","Bari",0,0],["Lazio","Reggiana",0,1],["Bari","Bologna",0,2],["Napoli","Lazio",1,1],["Reggiana","Bologna",2,0],["Lazio","Bari",0,1],["Napoli","Reggiana",0,1]],
+  [["Fiorentina","Foggia",0,2],["Genoa","Udinese",2,0],["Foggia","Genoa",2,2],["Varese","Fiorentina",0,0],["Udinese","Varese",0,2],["Fiorentina","Genoa",0,2],["Foggia","Udinese",1,0],["Varese","Genoa",0,1],["Udinese","Fiorentina",1,0],["Foggia","Varese",2,0]],
+  [["Lecce","Cagliari",0,1],["Salernitana","Ternana",4,1],["Cagliari","Salernitana",0,2],["Ascoli","Lecce",1,0],["Ternana","Ascoli",0,1],["Lecce","Salernitana",0,2],["Cagliari","Ternana",1,1],["Ascoli","Salernitana",0,1],["Ternana","Lecce",1,2],["Cagliari","Ascoli",null,null]],
+  [["Roma","Pisa",0,1],["Cremonese","Monza",0,4],["Pisa","Cremonese",2,1],["Atalanta","Roma",0,2],["Monza","Atalanta",2,1],["Roma","Cremonese",1,1],["Pisa","Monza",3,0],["Atalanta","Cremonese",1,0],["Monza","Roma",null,null],["Pisa","Atalanta",null,null]]
+]
