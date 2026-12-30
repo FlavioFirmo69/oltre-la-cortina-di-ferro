@@ -48,9 +48,6 @@ function tournamentCard(t) {
   </article>`;
 }
 
-document.title = 'Subbuteo Club Brescia · Tornei';
-document.querySelector('meta[name="theme-color"]').content = '#104892';
-document.querySelector('meta[name="description"]').content = 'I tornei del Subbuteo Club Brescia. Partecipanti, calendari, risultati e classifiche.';
 document.querySelector('#app').innerHTML = `
   <header><span class="crest" aria-hidden="true"></span><span>Subbuteo Club Brescia</span><strong>1982</strong></header>
   <main><h1>Tornei del club</h1>${tournaments.map(tournamentCard).join('')}</main>
