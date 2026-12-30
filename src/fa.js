@@ -13,16 +13,29 @@ const destination=new Map(rounds.flat().flatMap(g=>g.sources.map(id=>[id,g.id]))
 const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const editable=new Map();
 let members=[], generation=0;
-function selector(name){
-  if(!user || !editable.has(name) || (!admin && editable.get(name)!=null)) return '';
-  const options=members.map(({id,name:label})=>
-    `<option value="${id}" ${editable.get(name)===id?'selected':''}>${escapeText(label)}</option>`).join('');
-  return `<select aria-label="Giocatore per ${name}" data-owner="${name}" ${busy?'disabled':''}><option value="">Nessun giocatore</option>${options}</select>`;
+function chooseOwner(name){
+  if(busy) return;
+  const dialog=document.createElement('dialog');
+  dialog.className='owner-picker';
+  dialog.setAttribute('aria-labelledby','owner-title');
+  dialog.innerHTML=`<h2 id="owner-title">${escapeText(name)}</h2>
+    <p>Scegli un giocatore per tutta la FA Cup</p>
+    <div class="owner-list">${members.map(({id,name:label})=>
+      `<button data-id="${id}" aria-pressed="${editable.get(name)===id}">${escapeText(label)}</button>`).join('')}</div>
+    ${admin&&editable.get(name)?'<button data-id="">Nessun giocatore</button>':''}
+    <button class="cancel">Annulla</button>`;
+  dialog.querySelectorAll('[data-id]').forEach(button=>button.onclick=()=>{
+    dialog.close();
+    void assign(name,button.dataset.id||null);
+  });
+  dialog.querySelector('.cancel').onclick=()=>dialog.close();
+  dialog.onclose=()=>{dialog.remove();void refresh();};
+  document.body.append(dialog);
+  dialog.showModal();
 }
-async function assign(select){
-  const name=select.dataset.owner, next=select.value||null;
+async function assign(name,next){
   const previous=editable.get(name);
-  if(busy || previous===next){select.value=previous||'';return;}
+  if(busy || previous===next) return;
   busy=true;
   generation++;
   const message=document.querySelector('main > p[role=status]:not(#fa-sync)');
@@ -47,7 +60,10 @@ function team(game,i){
   const name=game.teams[i];
   if(!name) return `<div class="team waiting">Vincente gara ${game.sources[i]}</div>`;
   const member=owners.get(name);
-  return `<div class="team ${name===game.winner?'won':''}"><span>${name}${selector(name)||(member?`<small>${escapeText(member)}</small>`:'')}</span><i class="${kits.get(name)}" aria-hidden="true"></i></div>`;
+  const clickable=user && editable.has(name) && (admin || editable.get(name)==null);
+  const tag=clickable?'button':'div';
+  const attrs=clickable?`data-owner="${name}" aria-haspopup="dialog" title="Scegli giocatore" ${busy?'disabled':''}`:'';
+  return `<${tag} ${attrs} class="team ${name===game.winner?'won':''}"><span>${name}${member?`<small>${escapeText(member)}</small>`:''}</span><i class="${kits.get(name)}" aria-hidden="true"></i></${tag}>`;
 }
 const root=document.querySelector('#app');
 root.innerHTML=`
@@ -58,7 +74,7 @@ root.innerHTML=`
 <p id="champion"></p></div>
 <nav aria-label="Fase del torneo">${titles.map((title,i)=>`<button data-round="${i}">${title}</button>`).join('')}</nav>
 <div class="tools"><label>Cerca <input type="search" placeholder="Squadra o socio"></label><output aria-live="polite"></output></div>
-<p class="hint">${user?'Seleziona + o il punteggio per inserire o correggere un risultato.':'Consultazione pubblica.'} I rigori sono tra parentesi.${user?' Il giocatore è facoltativo. La scelta vale per tutti i turni e si salva subito.':''}</p>
+<p class="hint">${user?'Seleziona + o il punteggio per inserire o correggere un risultato.':'Consultazione pubblica.'} I rigori sono tra parentesi.${user?' Tocca una squadra libera per scegliere un giocatore. La scelta è facoltativa e si salva subito.':''}</p>
 <p id="fa-sync" role="status">Connessione a Supabase…</p>
 <div id="fa-legacy" hidden></div>
 <p role="status"></p>
@@ -86,7 +102,7 @@ function render(){
     const button=ready&&user?`<button data-game="${g.id}" aria-label="Risultato gara ${g.id}, ${g.teams.join(' contro ')}" ${version>=0&&!busy?'':'disabled'}>${result}</button>` : g.score?`<em>${result}</em>`:'<em>vs</em>';
     return `<li><b>${g.id}</b>${team(g,0)}${button}${team(g,1)}</li>`;
   }).join('');
-  document.querySelectorAll('[data-owner]').forEach(el=>el.onchange=()=>assign(el));
+  document.querySelectorAll('[data-owner]').forEach(el=>el.onclick=()=>chooseOwner(el.dataset.owner));
   document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>edit(games.find(g=>g.id===Number(b.dataset.game))));
 }
 function edit(game){
@@ -171,7 +187,6 @@ async function refresh(){
     const changed=teams.some(t=>owners.get(t.name)!==t.candidates?.name ||
       (!t.owner_fixed && editable.get(t.name)!==t.owner_id));
     if(state.version>version||changed){
-      if(document.activeElement?.matches('[data-owner]')){document.activeElement.addEventListener('blur',refresh,{once:true});return;}
       if(document.querySelector('dialog[open]')){
         sync.textContent='Tabellone aggiornato altrove. Chiudi il modulo per vedere le modifiche.';
         return;
