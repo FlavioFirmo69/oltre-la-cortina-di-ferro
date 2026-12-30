@@ -169,4 +169,4 @@ La pagina /fa-cup-1982 usa la migrazione 20261230000200_fa_cup_1982.sql. Il fron
 
 ## Assegnazioni FA Cup
 
-FA Cup 1982 · Migrazione 20261230000400_fa82_owners.sql applicata. Solo l’amministratore può assegnare, cambiare o rimuovere un socio nelle 51 squadre libere tramite il menu sotto il nome. Le 13 assegnazioni di partenza sono fisse. La scelta vale per tutto il torneo, non è obbligatoria e non modifica gli incontri. Sincronizzazione Realtime e registro attivi. Test locale con node scripts/verify-fa-owners.js.
+FA Cup 1982 · Migrazione 20261230000400_fa82_owners.sql applicata. Con la migrazione 20261230000500_fa82_members.sql anche i soci abilitati possono scegliere un giocatore per le squadre libere. Solo l’amministratore può cambiare o rimuovere le nuove assegnazioni. Le 13 assegnazioni di partenza sono fisse. La scelta vale per tutto il torneo, non è obbligatoria e non modifica gli incontri. Sincronizzazione Realtime e registro attivi. Test locale con node scripts/verify-fa-owners.js.

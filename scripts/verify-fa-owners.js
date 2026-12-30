@@ -25,15 +25,27 @@ try{
  const {rows:[fixed]}=await q('select name,owner_id from fa82_teams where owner_fixed limit 1');
  await q('set local role anon');
  await denied(sql,[free.name,free.owner_id,'p1']);
+ await as('p1');
+ if(free.owner_id) await q(sql,[free.name,free.owner_id,null]);
  await as('p2');
- await denied(sql,[free.name,free.owner_id,'p1']);
+ await q(sql,[free.name,null,'p1']);
+ await denied(sql,[free.name,'p1','p2']);
+ await denied(sql,[free.name,'p1',null]);
+ await denied(sql,[fixed.name,fixed.owner_id,'p2']);
+ await q('savepoint stale');
+ await assert.rejects(q(sql,[free.name,null,'p2']),e=>e.code==='P0001');
+ await q('rollback to stale');
+ await q('reset role');
+ await q("update club_private.access set enabled=false where candidate_id='p2'");
+ await as('p2');
+ await denied(sql,[free.name,null,'p2']);
  await as('p1');
  for(const args of [[fixed.name,fixed.owner_id,null],[free.name,'missing','p1']]){
    await q('savepoint blocked');
    await assert.rejects(q(sql,args),e=>e.code==='P0001');
    await q('rollback to blocked');
  }
- let previous=free.owner_id;
+ let previous='p1';
  for(const id of ['p1','p2',null]){
    await q(sql,[free.name,previous,id]);
    assert.equal((await q('select owner_id from fa82_teams where name=$1',[free.name])).rows[0].owner_id,id);

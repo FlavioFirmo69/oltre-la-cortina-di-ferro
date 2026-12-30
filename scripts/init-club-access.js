@@ -10,6 +10,7 @@ try{
  }
  if(!(await c.query("select to_regprocedure('public.assign_fa82(text,text,text)') f")).rows[0].f)
    await c.query(readFileSync(new URL('../supabase/migrations/20261230000400_fa82_owners.sql',import.meta.url),'utf8'));
+ await c.query(readFileSync(new URL('../supabase/migrations/20261230000500_fa82_members.sql',import.meta.url),'utf8'));
  const {rows}=await c.query("select role,count(*) from club_private.access group by role");
  console.log(rows);
  if((await c.query("select 1 from club_private.access where candidate_id='p1' and role='admin' and user_id is null")).rowCount){

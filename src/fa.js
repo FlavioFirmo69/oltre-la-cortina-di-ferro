@@ -14,7 +14,7 @@ const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&l
 const editable=new Map();
 let members=[], generation=0;
 function selector(name){
-  if(!admin || !editable.has(name)) return '';
+  if(!user || !editable.has(name) || (!admin && editable.get(name)!=null)) return '';
   const options=members.map(({id,name:label})=>
     `<option value="${id}" ${editable.get(name)===id?'selected':''}>${escapeText(label)}</option>`).join('');
   return `<select aria-label="Giocatore per ${name}" data-owner="${name}" ${busy?'disabled':''}><option value="">Nessun giocatore</option>${options}</select>`;
@@ -58,7 +58,7 @@ root.innerHTML=`
 <p id="champion"></p></div>
 <nav aria-label="Fase del torneo">${titles.map((title,i)=>`<button data-round="${i}">${title}</button>`).join('')}</nav>
 <div class="tools"><label>Cerca <input type="search" placeholder="Squadra o socio"></label><output aria-live="polite"></output></div>
-<p class="hint">${user?'Seleziona + o il punteggio per inserire o correggere un risultato.':'Consultazione pubblica.'} I rigori sono tra parentesi.${admin?' Il giocatore è facoltativo. La scelta vale per tutti i turni e si salva subito.':''}</p>
+<p class="hint">${user?'Seleziona + o il punteggio per inserire o correggere un risultato.':'Consultazione pubblica.'} I rigori sono tra parentesi.${user?' Il giocatore è facoltativo. La scelta vale per tutti i turni e si salva subito.':''}</p>
 <p id="fa-sync" role="status">Connessione a Supabase…</p>
 <div id="fa-legacy" hidden></div>
 <p role="status"></p>
@@ -164,7 +164,7 @@ async function refresh(){
     const first=version<0;
     const current=generation;
     const [state,teams,list]=await Promise.all([readMatches(db),readTeams(db),
-      first&&admin?db.from('candidates').select('id,name').order('name'):null]);
+      first&&user?db.from('candidates').select('id,name').order('name'):null]);
     if(list?.error) throw list.error;
     if(list) members=list.data.sort((a,b)=>a.name.localeCompare(b.name,'it'));
     if(current!==generation||busy||state.version<version) return;

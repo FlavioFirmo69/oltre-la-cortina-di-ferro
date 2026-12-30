@@ -78,7 +78,7 @@ export function clubApi(db=localPool()){
         data=(await q(reads[name],name.startsWith('league_')?[args.division]:[])).rows;
       }else{
         if(!me||!Object.hasOwn(writes,name))fail();
-        if(me.role!=='admin'&&(name==='assign_fa82'||name==='publish_historical_article'||
+        if(me.role!=='admin'&&(name==='publish_historical_article'||
           (name==='save_registration'&&(args.candidate_id!==me.id||args.new_status!=='confirmed'))||
           (name==='save_match_result'&&args.new_home==null)||(name.startsWith('save_')&&cup===writes[name]&&args.p_hg==null)))fail();
         await q("select set_config('request.jwt.claim.sub',$1,true)",[me.user_id]);
