@@ -11,11 +11,43 @@ const kits=new Map(), owners=new Map();
 let version=-1,rounds=bracket(),busy=false,reading=false,live=false;
 const destination=new Map(rounds.flat().flatMap(g=>g.sources.map(id=>[id,g.id])));
 const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const editable=new Map();
+let members=[], generation=0;
+function selector(name){
+  if(!admin || !editable.has(name)) return '';
+  const options=members.map(({id,name:label})=>
+    `<option value="${id}" ${editable.get(name)===id?'selected':''}>${escapeText(label)}</option>`).join('');
+  return `<select aria-label="Giocatore per ${name}" data-owner="${name}" ${busy?'disabled':''}><option value="">Nessun giocatore</option>${options}</select>`;
+}
+async function assign(select){
+  const name=select.dataset.owner, next=select.value||null;
+  const previous=editable.get(name);
+  if(busy || previous===next){select.value=previous||'';return;}
+  busy=true;
+  generation++;
+  const message=document.querySelector('main > p[role=status]:not(#fa-sync)');
+  message.textContent='Salvataggio in corso…';
+  document.querySelectorAll('[data-owner],[data-game]').forEach(el=>el.disabled=true);
+  try{
+    const {error}=await db.rpc('assign_fa82',{p_team:name,p_previous:previous,p_owner:next});
+    if(error) throw error;
+    editable.set(name,next);
+    if(next) owners.set(name,members.find(m=>m.id===next).name);
+    else owners.delete(name);
+    message.textContent=name+(next?' · '+owners.get(name):' · Nessun giocatore');
+  }catch{
+    message.textContent='Assegnazione non confermata. Verifica i dati aggiornati e riprova.';
+  }finally{
+    busy=false;
+    render();
+    void refresh();
+  }
+}
 function team(game,i){
   const name=game.teams[i];
   if(!name) return `<div class="team waiting">Vincente gara ${game.sources[i]}</div>`;
   const member=owners.get(name);
-  return `<div class="team ${name===game.winner?'won':''}"><span>${name}${member?`<small>${escapeText(member)}</small>`:''}</span><i class="${kits.get(name)}" aria-hidden="true"></i></div>`;
+  return `<div class="team ${name===game.winner?'won':''}"><span>${name}${selector(name)||(member?`<small>${escapeText(member)}</small>`:'')}</span><i class="${kits.get(name)}" aria-hidden="true"></i></div>`;
 }
 const root=document.querySelector('#app');
 root.innerHTML=`
@@ -26,7 +58,7 @@ root.innerHTML=`
 <p id="champion"></p></div>
 <nav aria-label="Fase del torneo">${titles.map((title,i)=>`<button data-round="${i}">${title}</button>`).join('')}</nav>
 <div class="tools"><label>Cerca <input type="search" placeholder="Squadra o socio"></label><output aria-live="polite"></output></div>
-<p class="hint">${user?'Seleziona + o il punteggio per inserire o correggere un risultato.':'Consultazione pubblica.'} I rigori sono tra parentesi.</p>
+<p class="hint">${user?'Seleziona + o il punteggio per inserire o correggere un risultato.':'Consultazione pubblica.'} I rigori sono tra parentesi.${admin?' Il giocatore è facoltativo. La scelta vale per tutti i turni e si salva subito.':''}</p>
 <p id="fa-sync" role="status">Connessione a Supabase…</p>
 <div id="fa-legacy" hidden></div>
 <p role="status"></p>
@@ -54,6 +86,7 @@ function render(){
     const button=ready&&user?`<button data-game="${g.id}" aria-label="Risultato gara ${g.id}, ${g.teams.join(' contro ')}" ${version>=0&&!busy?'':'disabled'}>${result}</button>` : g.score?`<em>${result}</em>`:'<em>vs</em>';
     return `<li><b>${g.id}</b>${team(g,0)}${button}${team(g,1)}</li>`;
   }).join('');
+  document.querySelectorAll('[data-owner]').forEach(el=>el.onchange=()=>assign(el));
   document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>edit(games.find(g=>g.id===Number(b.dataset.game))));
 }
 function edit(game){
@@ -129,21 +162,31 @@ async function refresh(){
   reading=true;
   try {
     const first=version<0;
-    const [state,teams]=await Promise.all([readMatches(db),first?readTeams(db):null]);
-    if(busy||state.version<version) return;
-    if(state.version>version){
+    const current=generation;
+    const [state,teams,list]=await Promise.all([readMatches(db),readTeams(db),
+      first&&admin?db.from('candidates').select('id,name').order('name'):null]);
+    if(list?.error) throw list.error;
+    if(list) members=list.data.sort((a,b)=>a.name.localeCompare(b.name,'it'));
+    if(current!==generation||busy||state.version<version) return;
+    const changed=teams.some(t=>owners.get(t.name)!==t.candidates?.name ||
+      (!t.owner_fixed && editable.get(t.name)!==t.owner_id));
+    if(state.version>version||changed){
+      if(document.activeElement?.matches('[data-owner]')){document.activeElement.addEventListener('blur',refresh,{once:true});return;}
       if(document.querySelector('dialog[open]')){
         sync.textContent='Tabellone aggiornato altrove. Chiudi il modulo per vedere le modifiche.';
         return;
       }
-      if(teams) for(const t of teams){
+      owners.clear();
+      editable.clear();
+      for(const t of teams){
+        if(!t.owner_fixed) editable.set(t.name,t.owner_id);
         kits.set(t.name,t.kit);
         if(t.owner_id) owners.set(t.name,t.candidates.name);
       }
       rounds=state.rounds;
       version=state.version;
       if(first&&!local) showLegacy();
-      else if(!first) document.querySelector('main > p[role=status]:not(#fa-sync)').textContent='Risultati aggiornati da un altro dispositivo.';
+      else if(!first) document.querySelector('main > p[role=status]:not(#fa-sync)').textContent='Tabellone aggiornato da un altro dispositivo.';
       render();
     }
     sync.textContent=source+(live?' · In diretta':' · Aggiornamento periodico');
@@ -154,6 +197,7 @@ async function refresh(){
 if(db){
   const channel=db.channel('fa82-'+Date.now()).on('postgres_changes',
     {event:'UPDATE',schema:'public',table:'fa82_matches'},()=>void refresh())
+    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'fa82_teams'},()=>void refresh())
     .subscribe(status=>{live=status==='SUBSCRIBED';void refresh();});
   const timer=setInterval(refresh,15000);
   document.addEventListener('visibilitychange',refresh);

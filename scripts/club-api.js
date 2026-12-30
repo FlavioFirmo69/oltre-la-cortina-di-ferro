@@ -16,7 +16,7 @@ const reads={
 };
 const cup=['p_id','p_revision','p_hg','p_ag','p_hp','p_ap'];
 const writes={save_registration:['candidate_id','expected_version','new_team','new_status','new_kit'],
-  save_match_result:['match_id','expected_version','new_home','new_away'],save_fa82:cup,save_cup82:cup,publish_historical_article:['article']};
+  save_match_result:['match_id','expected_version','new_home','new_away'],assign_fa82:['p_team','p_previous','p_owner'],save_fa82:cup,save_cup82:cup,publish_historical_article:['article']};
 const fail=(msg='Accesso non autorizzato')=>{throw Object.assign(Error(msg),{client:true})};
 const attempts=new Map();
 export function clubApi(db=localPool()){
@@ -78,7 +78,7 @@ export function clubApi(db=localPool()){
         data=(await q(reads[name],name.startsWith('league_')?[args.division]:[])).rows;
       }else{
         if(!me||!Object.hasOwn(writes,name))fail();
-        if(me.role!=='admin'&&(name==='publish_historical_article'||
+        if(me.role!=='admin'&&(name==='assign_fa82'||name==='publish_historical_article'||
           (name==='save_registration'&&(args.candidate_id!==me.id||args.new_status!=='confirmed'))||
           (name==='save_match_result'&&args.new_home==null)||(name.startsWith('save_')&&cup===writes[name]&&args.p_hg==null)))fail();
         await q("select set_config('request.jwt.claim.sub',$1,true)",[me.user_id]);

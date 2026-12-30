@@ -71,4 +71,9 @@ li button{margin:0 3px;font-size:15px}
 li button small{font-size:11px}
 .waiting{font-size:13px}
 }
-
+.team span{min-width:0}
+.team select{display:block;width:100%;max-width:155px;margin:4px 0 0 auto;padding:5px 2px;background:#fffdf4;color:#153e31;border:1px solid #9a9982;border-radius:4px;font:14px Georgia}
+.team:last-child select{margin-left:0}
+.team select:focus-visible{outline:2px solid #ad242d}
+@media(max-width:600px){.team select{font-size:12px;min-height:32px}}
+.team span:has(select){width:100%}

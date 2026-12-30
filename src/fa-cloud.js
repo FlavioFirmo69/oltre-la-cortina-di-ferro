@@ -22,7 +22,7 @@ export async function readMatches(db){
   return decodeMatches(data);
 }
 export async function readTeams(db){
-  const {data,error}=await db.from('fa82_teams').select('name,kit,owner_id,candidates(name)');
+  const {data,error}=await db.from('fa82_teams').select('name,kit,owner_id,owner_fixed,candidates(name)');
   if(error) throw error;
   if(data.length!==64 || data.some(t=>t.owner_id&&!t.candidates?.name)) throw Error('Proprietà incomplete');
   return data;

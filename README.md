@@ -166,3 +166,7 @@ La pagina /fa-cup-1982 usa la migrazione 20261230000200_fa_cup_1982.sql. Il fron
 - Il client verifica la corrispondenza con src/fa-bracket.js. La funzione save_fa82 controlla revisione, avversari e punteggi. Gara singola con rigori separati se il punteggio è pari. Un cambio di vincente annulla solo i risultati dipendenti, dopo conferma nella pagina. fa82_history conserva lo storico privato con data e valori prima e dopo.
 - Accesso senza login come per la Coppa Italia. Realtime, controllo ogni 15 secondi e al ritorno sulla pagina. L’archivio precedente scb:fa-cup-1982:v1 viene solo confrontato. Eventuali differenze sono mostrate senza sovrascrivere Supabase.
 - Verifiche dalla cartella dell’app con node --env-file=.env.local scripts/check-fa82-clients.js e node --env-file=.env.database.local scripts/verify-fa82.js (simulazione con rollback). Non registrare punteggi di prova dal browser.
+
+## Assegnazioni FA Cup
+
+FA Cup 1982 · Migrazione 20261230000400_fa82_owners.sql applicata. Solo l’amministratore può assegnare, cambiare o rimuovere un socio nelle 51 squadre libere tramite il menu sotto il nome. Le 13 assegnazioni di partenza sono fisse. La scelta vale per tutto il torneo, non è obbligatoria e non modifica gli incontri. Sincronizzazione Realtime e registro attivi. Test locale con node scripts/verify-fa-owners.js.
